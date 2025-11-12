@@ -39,19 +39,44 @@
         }
 
         :root {
+            /* Dark mode color system */
             --black: #000000;
             --white: #ffffff;
-            --gray-light: #f5f5f5;
-            --gray-medium: #cccccc;
-            --gray-dark: #666666;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1a1a1a;
+            --bg-elevated: #1f1f1f;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a3a3a3;
+            --text-tertiary: #737373;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --border-color-strong: rgba(255, 255, 255, 0.2);
+            /* Modern accent colors - brighter for dark mode */
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --secondary: #8b5cf6;
+            --accent: #22d3ee;
+            --success: #34d399;
+            --warning: #fbbf24;
+            /* Dark mode shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+            --border-radius: 8px;
+            --border-radius-sm: 4px;
+            --border-radius-lg: 12px;
         }
 
         body {
             font-family: 'Space Mono', 'Courier New', monospace;
-            background-color: var(--white);
-            color: var(--black);
-            line-height: 1.6;
-            font-size: 14px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         /* Navigation */
@@ -59,10 +84,14 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background-color: var(--white);
-            border-bottom: 2px solid var(--black);
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
             padding: 20px 40px;
             z-index: 1000;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
         }
 
         nav .container {
@@ -93,7 +122,7 @@
         .burger-menu span {
             width: 25px;
             height: 2px;
-            background-color: var(--black);
+            background-color: var(--text-primary);
             transition: all 0.3s ease;
         }
 
@@ -116,13 +145,29 @@
         }
 
         nav a {
-            color: var(--black);
+            color: var(--text-primary);
             text-decoration: none;
-            transition: opacity 0.2s;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            transition: width 0.3s ease;
         }
 
         nav a:hover {
-            opacity: 0.6;
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
         }
 
         /* Container */
@@ -134,7 +179,7 @@
 
         section {
             padding: 80px 0;
-            border-bottom: 2px solid var(--black);
+            border-bottom: 1px solid var(--border-color);
         }
 
         section:last-of-type {
@@ -154,17 +199,25 @@
             margin-bottom: 20px;
             letter-spacing: -2px;
             line-height: 1.1;
-            background-color: var(--black);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             color: var(--white);
             padding: 30px 40px;
             display: inline-block;
-            border: 2px solid var(--black);
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero h1:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.6), 0 10px 15px -8px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.3);
         }
 
         .hero .tagline {
             font-size: 24px;
             margin-bottom: 40px;
-            color: var(--gray-dark);
+            color: var(--text-secondary);
         }
 
         .hero .event-details {
@@ -180,7 +233,7 @@
         .session-note {
             font-size: 14px;
             font-weight: 700;
-            color: var(--black);
+            color: var(--primary);
             margin-bottom: 20px !important;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -188,14 +241,14 @@
 
         .event-divider {
             border: none;
-            border-top: 2px solid var(--black);
+            border-top: 2px solid var(--border-color-strong);
             margin: 20px auto;
             width: 50%;
         }
 
         .event-note {
             font-size: 14px;
-            color: var(--gray-dark);
+            color: var(--text-secondary);
             font-style: italic;
             margin-top: 20px;
         }
@@ -210,43 +263,59 @@
 
         .btn {
             display: inline-block;
-            padding: 15px 40px;
-            background-color: var(--black);
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
             color: var(--white);
             text-decoration: none;
-            border: 2px solid var(--black);
+            border: none;
             font-family: 'Space Mono', monospace;
             font-weight: 700;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
             margin-top: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
         }
 
         .btn:hover {
-            background-color: var(--white);
-            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-sm);
         }
 
         .btn-outline {
-            background-color: var(--white);
-            color: var(--black);
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
         }
 
         .btn-outline:hover {
-            background-color: var(--black);
+            background: var(--primary);
             color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
 
         .btn-disabled {
-            background-color: var(--gray-medium);
-            color: var(--gray-dark);
-            border-color: var(--gray-medium);
+            background: var(--bg-tertiary);
+            color: var(--text-tertiary);
+            border: 1px solid var(--border-color);
             cursor: not-allowed;
             opacity: 0.6;
+            box-shadow: none;
         }
 
         .btn-disabled:hover {
-            background-color: var(--gray-medium);
-            color: var(--gray-dark);
+            background: var(--bg-tertiary);
+            color: var(--text-tertiary);
+            transform: none;
+            box-shadow: none;
         }
 
         /* Partner Logos */
@@ -282,28 +351,45 @@
         .logo-divider {
             width: 2px;
             height: 60px;
-            background-color: var(--black);
-            opacity: 0.3;
+            background-color: var(--border-color-strong);
+            opacity: 0.5;
         }
 
         /* Typography */
         h2 {
-            font-size: 36px;
+            font-size: 42px;
             font-weight: 700;
             margin-bottom: 40px;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
+            position: relative;
+            padding-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
         }
 
         h3 {
             font-size: 24px;
             font-weight: 700;
             margin-bottom: 20px;
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
         }
 
         p {
             margin-bottom: 20px;
-            color: var(--gray-dark);
+            color: var(--text-secondary);
+            line-height: 1.8;
         }
 
         /* Overview Section */
@@ -323,7 +409,8 @@
 
         .objectives li {
             padding: 15px 0;
-            border-bottom: 1px solid var(--gray-medium);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
         }
 
         .objectives li:last-child {
@@ -333,6 +420,7 @@
         .objectives li::before {
             content: "→ ";
             font-weight: 700;
+            color: var(--primary);
         }
 
         /* Panel Section */
@@ -344,27 +432,35 @@
         }
 
         .speaker-card {
-            border: 2px solid var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
             padding: 0;
             text-align: center;
-            background-color: var(--white);
-            box-shadow: 8px 8px 0 var(--black);
-            transition: transform 0.2s, box-shadow 0.2s;
+            background-color: var(--bg-elevated);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            overflow: hidden;
         }
 
         .speaker-card:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 10px 10px 0 var(--black);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+            border-color: var(--primary);
         }
 
         .speaker-image {
             width: 100%;
             aspect-ratio: 1;
-            background-color: var(--gray-light);
-            border-bottom: 2px solid var(--black);
+            background-color: var(--bg-tertiary);
+            border-bottom: none;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            transition: transform 0.3s ease;
+        }
+
+        .speaker-card:hover .speaker-image {
+            transform: scale(1.05);
         }
 
         .speaker-info {
@@ -405,8 +501,18 @@
         }
 
         .track {
-            border: 2px solid var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
             padding: 40px;
+            background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .track:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: var(--primary);
         }
 
         .track h3 {
@@ -420,7 +526,8 @@
 
         .track li {
             padding: 10px 0;
-            border-bottom: 1px solid var(--gray-medium);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
         }
 
         .track li:last-child {
@@ -430,26 +537,56 @@
         .track li::before {
             content: "• ";
             font-weight: 700;
+            color: var(--accent);
         }
 
         /* Schedule */
         .schedule table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             margin-top: 40px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
         }
 
         .schedule th,
         .schedule td {
             text-align: left;
-            padding: 20px;
-            border: 2px solid var(--black);
+            padding: 24px;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule tbody tr {
+            transition: all 0.2s ease;
+            background-color: var(--bg-elevated);
+        }
+
+        .schedule tbody tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .schedule tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule td {
+            color: var(--text-secondary);
+        }
+
+        .schedule td strong {
+            color: var(--text-primary);
         }
 
         .schedule th {
-            background-color: var(--black);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
             color: var(--white);
             font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
         }
 
         /* Who Should Attend */
@@ -461,8 +598,18 @@
         }
 
         .audience-category {
-            border: 2px solid var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
             padding: 30px;
+            background: var(--bg-elevated);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .audience-category:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: var(--primary);
         }
 
         .audience-category h3 {
@@ -475,10 +622,12 @@
 
         .audience-category li {
             padding: 8px 0;
+            color: var(--text-secondary);
         }
 
         .audience-category li::before {
             content: "▪ ";
+            color: var(--primary);
         }
 
         /* What's Included */
@@ -491,16 +640,33 @@
 
         .inclusion-item {
             padding: 20px;
-            border: 2px solid var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
             display: flex;
             align-items: center;
             gap: 15px;
+            background: var(--bg-elevated);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .inclusion-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--success);
+            background: var(--bg-secondary);
         }
 
         .inclusion-item::before {
             content: "✓";
             font-size: 24px;
             font-weight: 700;
+            color: var(--success);
+            min-width: 24px;
+        }
+
+        .inclusion-item div {
+            color: var(--text-secondary);
         }
 
         /* Benefits */
@@ -512,13 +678,47 @@
         }
 
         .benefit-card {
-            border: 2px solid var(--black);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
             padding: 30px;
+            background: var(--bg-elevated);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+            transition: height 0.3s ease;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: var(--primary);
+            background: var(--bg-secondary);
+        }
+
+        .benefit-card:hover::before {
+            height: 100%;
         }
 
         .benefit-card h3 {
             font-size: 18px;
             margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
         }
 
         /* Registration */
@@ -535,7 +735,7 @@
         .registration .limited {
             font-size: 18px;
             margin: 20px 0;
-            color: var(--black);
+            color: var(--primary);
             font-weight: 700;
         }
 
@@ -547,8 +747,8 @@
         /* Partners Section */
         .partners-section {
             padding: 80px 0;
-            background-color: var(--gray-light);
-            border-top: 2px solid var(--black);
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-top: 1px solid var(--border-color);
         }
 
         .partner-category {
@@ -601,14 +801,62 @@
 
         /* Footer */
         footer {
-            background-color: var(--black);
-            color: var(--white);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-secondary);
             padding: 40px;
             text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Smooth scroll offset for fixed nav */
+        html {
+            scroll-padding-top: 100px;
+        }
+
+        /* Accessibility improvements */
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
             nav {
                 padding: 15px 20px;
             }
@@ -621,14 +869,18 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 70%;
+                width: 75%;
+                max-width: 300px;
                 height: 100vh;
-                background-color: var(--white);
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
                 flex-direction: column;
                 padding: 80px 30px 30px;
                 gap: 0;
-                border-left: 2px solid var(--black);
-                transition: right 0.3s ease;
+                border-left: 1px solid var(--border-color-strong);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             .nav-links.active {
@@ -636,7 +888,7 @@
             }
 
             .nav-links li {
-                border-bottom: 2px solid var(--black);
+                border-bottom: 1px solid var(--border-color);
             }
 
             .nav-links li:last-child {
@@ -648,6 +900,10 @@
                 padding: 20px 0;
                 font-size: 16px;
                 font-weight: 700;
+            }
+
+            .nav-links a::after {
+                bottom: 10px;
             }
 
             .container {
@@ -688,7 +944,13 @@
             }
 
             h2 {
-                font-size: 28px;
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+
+            h2::after {
+                width: 60px;
+                height: 3px;
             }
 
             h3 {
@@ -803,18 +1065,9 @@
                     <img src="image/RAKAN DIGITAL.png" alt="Rakan Digital" class="partner-logo">
                 </a>
                 <div class="logo-divider"></div>
-                <a href="https://hi.kitamen.my" target="_blank" rel="noopener noreferrer">
-                    <img src="image/kitamen.png" alt="Kitamen" class="partner-logo logo-small">
-                </a>
-                <a href="https://www.edventure.plus" target="_blank" rel="noopener noreferrer">
-                    <img src="image/eplus.png" alt="E+" class="partner-logo logo-rounded">
-                </a>
-            </div>
-
-            <div class="partner-logos" style="margin-top: 30px;">
-                <a href="https://www.icms.edu.my/" target="_blank" rel="noopener noreferrer">
-                    <img src="image/White-Logo-ICMS.webp" alt="ICMS" class="partner-logo" style="height: 75px;">
-                </a>
+                <div style="font-size: 16px; font-weight: 700; font-family: 'Space Mono', monospace; color: var(--text-primary);">
+                    OPUS REGALIA ADVISORY
+                </div>
             </div>
         </div>
     </section>
@@ -845,7 +1098,7 @@
     <section class="panel-discussion">
         <div class="container">
             <h2>EXPERT FACILITATORS</h2>
-            <p style="text-align: center; font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 40px;">
+            <p style="text-align: center; font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 40px;">
                 [TO BE ANNOUNCED]
             </p>
             <p>Our facilitators are industry veterans and certified event managers with extensive experience in:</p>
@@ -861,7 +1114,7 @@
                 </ul>
             </div>
 
-            <p style="margin-top: 40px; text-align: center; color: var(--gray-dark);">
+            <p style="margin-top: 40px; text-align: center; color: var(--text-secondary);">
                 Full facilitator lineup will be announced closer to the program date. Rest assured, you'll be learning from experienced professionals actively working in the Malaysian esports ecosystem.
             </p>
         </div>
@@ -966,7 +1219,7 @@
                 </tbody>
             </table>
 
-            <p style="margin-top: 40px; text-align: center; color: var(--gray-dark);">
+            <p style="margin-top: 40px; text-align: center; color: var(--text-secondary);">
                 <strong>Note:</strong> Specific dates and detailed schedule for each phase will be announced upon registration confirmation.
             </p>
         </div>
@@ -1013,15 +1266,15 @@
                 </div>
             </div>
 
-            <div style="margin-top: 50px; padding: 30px; border: 2px solid var(--black); background-color: var(--gray-light);">
+            <div style="margin-top: 50px; padding: 35px; border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 12px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);">
                 <h3 style="text-align: center; margin-bottom: 20px;">PRIORITY GROUPS</h3>
                 <p style="text-align: center;">We especially encourage applications from:</p>
                 <ul style="max-width: 600px; margin: 20px auto; list-style: none;">
-                    <li style="padding: 10px 0; border-bottom: 1px solid var(--gray-medium);">→ Female participants (40% target)</li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid var(--gray-medium);">→ Rural area youth</li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid var(--gray-medium);">→ B40 income group (FREE with verification)</li>
-                    <li style="padding: 10px 0; border-bottom: 1px solid var(--gray-medium);">→ OKU (Persons with disabilities)</li>
-                    <li style="padding: 10px 0;">→ Representatives from NGOs and youth organizations</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">→ Female participants (40% target)</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">→ Rural area youth</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">→ B40 income group (FREE with verification)</li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">→ OKU (Persons with disabilities)</li>
+                    <li style="padding: 10px 0; color: var(--text-secondary);">→ Representatives from NGOs and youth organizations</li>
                 </ul>
             </div>
         </div>
@@ -1115,7 +1368,7 @@
                 <a href="#" class="btn btn-disabled" onclick="return false;">REGISTRATION OPENS SOON</a>
             </div>
 
-            <p style="margin-top: 30px; font-size: 16px; color: var(--gray-dark);">
+            <p style="margin-top: 30px; font-size: 16px; color: var(--text-secondary);">
                 Program dates and registration details will be announced soon. Follow our social media channels for updates.
             </p>
 
@@ -1157,17 +1410,6 @@
                 </div>
             </div>
 
-            <div class="partner-category">
-                <h3>EDUCATION PARTNERS</h3>
-                <div class="partner-logos-grid">
-                    <a href="https://www.edventure.plus" target="_blank" rel="noopener noreferrer">
-                        <img src="image/eplus.png" alt="E+" class="partner-logo-large logo-rounded">
-                    </a>
-                    <a href="https://www.icms.edu.my/" target="_blank" rel="noopener noreferrer">
-                        <img src="image/White-Logo-ICMS.webp" alt="ICMS" class="partner-logo-large logo-rounded">
-                    </a>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -1207,9 +1449,6 @@
         });
     </script>
 
-    </script>
-</body>
-</html>
     <!-- JSON-LD Structured Data for SEO -->
     <script type="application/ld+json">
     {
